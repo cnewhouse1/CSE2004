@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Charlotte Newhouse's creative portfolio: graphic design, branding, illustration, web design, and fine art.">
+  <title>Charlotte Newhouse — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- INTRO: click through the name treatments, then choose to enter the desk -->
+    <section class="intro-screen" id="introScreen" aria-label="Portfolio introduction">
+      <div class="intro-content">
+        <p class="intro-kicker">A CREATIVE PORTFOLIO</p>
+        <button class="name-button" id="enterButton" type="button" aria-label="Click to enter Charlotte's portfolio">
+          <span id="nameText">CHARLOTTE</span>
+        </button>
+        <p class="enter-prompt" id="enterPrompt">CLICK TO ENTER <span>↗</span></p>
+        <div class="intro-next hidden" id="introNext" aria-live="polite">
+          <p class="welcome-message">WELCOME TO MY WORKSPACE.</p>
+          <button class="portfolio-enter" id="portfolioEnter" type="button">ENTER PORTFOLIO <span>→</span></button>
+        </div>
+        <p class="intro-small" id="introSmall">DESIGN · ART · EXPERIMENTS</p>
+      </div>
+    </section>
+
+    <!-- DESK: drag to explore the oversized workspace -->
+    <section class="desk-screen hidden" id="deskScreen" aria-label="Portfolio desk">
+      <div class="desk-hint">CLICK + HOLD TO MOVE AROUND THE DESK </div>
+      <div class="desk-viewport" id="deskViewport">
+        <div class="desk-world" id="deskWorld">
+          
+
+          <button class="desk-card card-graphic" data-section="graphic" type="button">
+            <span class="card-image"><img src="images/safety-on-board.png" alt="Safety On Board graphic design poster"></span>
+            <span class="card-label">GRAPHIC DESIGN <b>↗</b></span>
+          </button>
+
+          <button class="desk-card card-branding" data-section="branding" type="button">
+            <span class="card-image"><img src="images/j-and-c-consulting.png" alt="J and C Consulting branding project"></span>
+            <span class="card-label">BRANDING <b>↗</b></span>
+          </button>
+
+          <button class="desk-card card-illustration" data-section="illustration" type="button">
+            <span class="card-image"><img src="images/Newhouse_Charlotte_SwimmersEye.webp" alt="Fish pattern from Ocean Patterns"></span>
+            <span class="card-label">ILLUSTRATION <b>↗</b></span>
+          </button>
+
+          <button class="desk-card card-web" data-section="web" type="button">
+            <span class="card-image"><img src="images/year-at-the-new-yorker.png" alt="A Year at The New Yorker web design project"></span>
+            <span class="card-label">WEB DESIGN <b>↗</b></span>
+          </button>
+
+          <button class="desk-card card-fine" data-section="fine" type="button">
+            <span class="card-image"><img src="images/fine-arts-cover.jpeg" alt="Fine art mixed-media cover artwork"></span>
+            <span class="card-label">FINE ARTS <b>↗</b></span>
+          </button>
+
+          <button class="desk-card text-card card-about" data-section="about" type="button">
+            <span class="scribble">a little<br>about me</span><span class="card-label">ABOUT ME <b>↗</b></span>
+          </button>
+
+          <button class="desk-card text-card card-api" data-section="discover" type="button">
+            <span class="scribble">find<br>your<br>thing</span><span class="card-label">FIND A PIECE <b>↗</b></span>
+          </button>
+
+          <a class="desk-card text-card card-instagram" href="https://www.instagram.com/artwchar/" target="_blank" rel="noopener noreferrer">
+            <span class="scribble">Follow Art W/ Char</span><span class="card-label">INSTAGRAM ↗</span>
+          </a>
+
+          <a class="desk-card text-card card-linkedin" href="https://www.linkedin.com/in/charlotte-newhouse-097b41349/" target="_blank" rel="noopener noreferrer">
+            <span class="scribble">Check out my LinkedIn</span><span class="card-label">LINKEDIN ↗</span>
+          </a>
+
+          <a class="desk-card text-card card-email" href="mailto:charnewhouse@gmail.com">
+            <span class="scribble">How to contact me</span><span class="card-label">EMAIL ↗</span>
+          </a>
+
+          
+          
+          
+        </div>
+      </div>
+      <div class="desk-footer"><span>CHARLOTTE NEWHOUSE © 2026</span><span>DRAG TO EXPLORE · CLICK A STACK TO TAKE A CLOSER LOOK</span></div>
+    </section>
+
+    <!-- CATEGORY GALLERY -->
+    <section class="gallery-screen hidden" id="galleryScreen" aria-label="Project gallery">
+      <header class="gallery-header">
+        <button class="back-button" id="backButton" type="button">← BACK TO THE DESK</button>
+        <span class="gallery-brand">CHARLOTTE NEWHOUSE</span>
+      </header>
+      <div class="gallery-heading">
+        <p class="eyebrow" id="galleryEyebrow">SELECTED WORK</p>
+        <h1 id="galleryTitle">Graphic Design</h1>
+        <p id="galleryDescription">A collection of layouts, compositions, and visual experiments.</p>
+      </div>
+      <p class="book-note hidden" id="bookNote">Click or tap a page to enlarge it. Select the cover to fold the pages away.</p>
+      <div class="project-grid" id="projectGrid"></div>
+      <footer class="gallery-footer">Charlotte Newhouse</footer>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="simple-page hidden" id="aboutPage">
+      <header class="gallery-header"><button class="back-button" data-back type="button">← BACK TO THE DESK</button><span class="gallery-brand">CHARLOTTE NEWHOUSE</span></header>
+      <div class="about-layout">
+        <div class="about-art"><img src="images/fine-arts-cover.jpeg" alt="Colorful fine art artwork"></div>
+        <div class="about-copy">
+          <p class="eyebrow">THE PERSON BEHIND THE WORK</p>
+          <h1>A little about me!</h1>
+          <p>Hi guys! It's Charlotte. I am a communication design major with a concentration in UI/UX at Sam Fox School of Design and Visual Arts at Washington University in St. Louis (that's quite a mouthful, whew). My design interests include creating layouts and compositions (collage is my favorite medium), typography, and web development– yes, I code! I’d describe my style as bold and colorful, however my work truly ranges; especially as a student, it's essential to be experimental. I love creating pieces that are <em>fun</em> to look at.</p>
+          <p>You can find me less-formally on my instagram account @artwchar (Art w/ Char) which is linked below. For any inquiries, feel free to contact me through my website or through direct message on Instagram!</p>
+          <div class="about-links"><a href="https://www.instagram.com/artwchar/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://www.linkedin.com/in/charlotte-newhouse-097b41349/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="mailto:charnewhouse@gmail.com">EMAIL ME ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API PLACEHOLDER: no API is connected yet -->
+    <section class="simple-page hidden" id="discoverPage">
+      <header class="gallery-header"><button class="back-button" data-back type="button">← BACK TO THE DESK</button><span class="gallery-brand">CHARLOTTE NEWHOUSE</span></header>
+      <div class="discover-wrap">
+        <p class="eyebrow">A LITTLE ART MATCHMAKING</p>
+        <h1>Find your style.</h1>
+        <p>Describe what you're in the mood for — a color, a feeling, a subject, or a style — and this space will eventually suggest a piece from my portfolio.</p>
+        <div class="api-box"><h2>YOUR ART DISCOVERY TOOL</h2><p>THE API FEATURE IS COMING SOON</p><div class="fake-search">Something colorful, playful, and a little weird... <span>↗</span></div></div>
+      </div>
+    </section>
+
+    <dialog class="page-viewer" id="pageViewer" aria-label="Enlarged book page">
+      <form method="dialog"><button type="submit" aria-label="Close enlarged page" autofocus>×</button></form>
+      <img id="enlargedPage" alt="">
+    </dialog>
+  </main>
+</body>
+</html>

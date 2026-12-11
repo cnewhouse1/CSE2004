@@ -1,0 +1,2 @@
+CHARLOTTE PORTFOLIO — VERSION 4
+Extract the ZIP, then open this folder in VS Code. Open index.html in your browser or use Live Server. No build or installation is required. Edit projects.js for artwork, descriptions and links; style.css for appearance; script.js for interaction. Videos are muted MP4s for browser compatibility. The discovery API is intentionally not connected. Click a book cover to expand its pages. The pop-up book video has native pause and fullscreen controls.
