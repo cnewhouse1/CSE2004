@@ -55,9 +55,10 @@ const projects = {
         "split": 9
       },
       {
-        "title": "WHO CARES, NY",
+        "title": "WHO CARES, NEW YORK",
         "captionBeside": true,
-        "description": "A digital rendition/GIF of my 7-sentence writing project, \"Who Cares, New York\"",
+        "description": "A digital rendition/GIF of a 7-sentence writing project",
+        "playbackHint": "CLICK OR TAP TO PAUSE",
         "image": "images/Newhouse_Charlotte-WHO-CARES-NY.webp",
         "searchTags": "animation gif motion story writing NYC New York urban city editorial video colorful City text",
         "searchColors": "black white red blue yellow",
@@ -287,7 +288,7 @@ const projects = {
   },
   "fine": {
     "title": "Fine Arts",
-    "description": "Although I primarily work digitally, I love exploring physical mediums as a way to push my creativity beyond the screen. This collection of work showcases various styles, techniques, and experiments I’ve tried out with my fine arts.",
+    "description": "Although I primarily work digitally, I love exploring physical mediums as a way to push my creativity beyond the screen. This collection of work showcases various styles, techniques, and experiments I’ve tried out throughout the years.",
     "items": [
       {
         "title": "",
@@ -304,7 +305,7 @@ const projects = {
         "title": "",
         "description": "Acrylic on tarp, 3 × 4.5 ft",
         "image": "images/Mesmerism-copy.webp",
-        "searchTitle": "Hamsa",
+        "searchTitle": "Mesmerization",
         "searchTags": "painting acrylic tarp blue orange hamsa large paint",
         "searchColors": "blue orange",
         "pics": [
@@ -357,7 +358,7 @@ const projects = {
         "title": "",
         "description": "Marker, ballpoint pen, sharpie, string on paper, 18 × 24 in",
         "image": "images/misc-copy.webp",
-        "searchTitle": "Misc",
+        "searchTitle": "Miscellaneous",
         "searchTags": "drawing mixed media marker pen string pink collage rainbow colorful maximalism",
         "searchColors": "green blue yellow",
         "pics": [
@@ -390,7 +391,7 @@ const projects = {
         "title": "",
         "description": "Acrylic paint on canvas, 12 × 12 in",
         "image": "images/8ball-copy.webp",
-        "searchTitle": "8ball",
+        "searchTitle": "8Ball",
         "searchTags": "painting acrylic eight ball pool billiards paint game",
         "pics": [
           "images/8ball-copy.webp"
@@ -400,7 +401,7 @@ const projects = {
         "title": "",
         "description": "Ballpoint pen on paper, 22 × 24 in",
         "image": "images/summer-skyline-copy.webp",
-        "searchTitle": "Summer skyline",
+        "searchTitle": "Summer Skyline",
         "searchTags": "drawing pen city skyline urban architecture collage red blue",
         "pics": [
           "images/summer-skyline-copy.webp"

@@ -29,11 +29,17 @@
     <!-- INTRO -->
     <section class="intro-screen" id="introScreen" tabindex="0" aria-label="Portfolio introduction">
       <div class="intro-cover">
-        <p class="intro-kicker">MY CREATIVE PORTFOLIO</p>
-        <div class="intro-name">
+        <div class="intro-paper intro-paper-upper">
+          <img class="intro-paper-surface" src="images/intro-tear-upper.svg" alt="" fetchpriority="high">
+          <p class="intro-kicker">MY CREATIVE PORTFOLIO</p>
           <span class="name-line" id="firstName">Charlotte</span>
-          <span class="name-line" id="lastName">Newhouse</span>
-          <span class="enter-prompt">SCROLL TO ENTER</span>
+        </div>
+        <div class="intro-paper intro-paper-lower">
+          <img class="intro-paper-surface" src="images/intro-tear-lower.svg" alt="" fetchpriority="high">
+          <div class="intro-surname">
+            <span class="name-line" id="lastName">Newhouse</span>
+            <span class="enter-prompt">SCROLL TO UNCOVER</span>
+          </div>
         </div>
       </div>
     </section>
@@ -41,8 +47,8 @@
     <!-- DESK: scroll to explore the oversized workspace -->
     <section class="desk-screen hidden" id="deskScreen" aria-label="Portfolio desk">
       <h1 class="desk-name" tabindex="-1">Charlotte Newhouse</h1>
-      <div class="desk-hint"><span class="desk-desktop-instructions">SCROLL TO EXPLORE · PINCH OR CTRL/⌘ + SCROLL TO ZOOM</span><span class="desk-mobile-instructions">SCROLL TO EXPLORE · PINCH TO ZOOM</span></div>
-      <div class="desk-welcome hidden" role="status"><span class="desk-desktop-instructions">Scroll to explore the desk<span class="desk-welcome-zoom">Pinch or Ctrl/⌘ + scroll to zoom</span></span><span class="desk-mobile-instructions">Scroll to explore<br>Pinch to zoom</span></div>
+      <div class="desk-hint">SCROLL TO EXPLORE - PINCH TO ZOOM</div>
+      <div class="desk-welcome hidden" role="status"><span class="desk-desktop-instructions">Scroll to explore<span class="desk-welcome-zoom">Pinch to zoom</span></span><span class="desk-mobile-instructions">Scroll to explore<br>Pinch to zoom</span></div>
       <div class="desk-viewport" id="deskViewport" tabindex="0" role="region" aria-label="Scrollable portfolio desk">
         <div class="desk-plane">
           <div class="desk-world" id="deskWorld">
@@ -169,7 +175,7 @@
           <button class="about-sticker-front" id="aboutStickerButton" type="button" aria-label="More about me" aria-expanded="false" aria-controls="aboutStickerNote">
             <img data-about-art="images/about-me-sticker.webp" width="722" height="882" alt="Portrait of Charlotte Newhouse" draggable="false">
           </button>
-          <p class="about-sticker-hint" id="aboutStickerHint"><span>Hover</span> <span>to</span> <span>peel</span></p>
+          <p class="about-sticker-hint" id="aboutStickerHint"><span class="sticker-hint-hover">Hover</span><span class="sticker-hint-tap">Tap</span> <span>to</span> <span>peel.</span></p>
         </div>
         <div class="about-copy">
           <h1>A little about me</h1>

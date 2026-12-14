@@ -8,11 +8,17 @@ const lastName = document.querySelector('#lastName');
 const deskWorld = document.querySelector('#deskWorld');
 const deskViewport = document.querySelector('#deskViewport');
 const introDistance = 1000;
-const introWarps = [
-  [[1, 1, 0, 0, 0], [1.55, 1.27, 0, -3, 0], [1.28, 1.42, -12, 0, -4]],
-  [[1, 1, 0, 0, 0], [1.5, 1.23, 0, 2, 0], [1.25, 1.35, 9, 0, 3]]
+// Scroll position, Charlotte spacing, Newhouse spacing.
+const introLetterSpacing = [
+  [0, -.045, -.045],
+  [.18, -.055, -.052],
+  [.28, -.12, -.11],
+  [.41, -.10, -.095],
+  [.56, .17, .14],
+  [.67, .055, .04],
+  [.76, .115, .09],
+  [.84, .085, .07]
 ];
-let introPrepared = false;
 let introProgress = 0;
 let introTarget = 0;
 let introFrame = 0;
@@ -31,7 +37,7 @@ function updateIntro() {
 
 function advanceIntro(now) {
   introFrame = 0;
-  // Limit visual progress per frame so a fast swipe cannot skip either warp.
+  // Limit visual progress per frame so a fast swipe cannot skip either spacing change.
   const elapsed = Math.min(32, now - (introPreviousFrame ?? now - 16));
   const step = elapsed / 2000;
   const difference = introTarget - introProgress;
@@ -44,42 +50,32 @@ function advanceIntro(now) {
 }
 
 function renderIntro(progress) {
-  if (!progress && !introPrepared) return;
-
-  if (!introPrepared) {
-    introPrepared = true;
-    deskScreen.inert = true;
-    deskScreen.classList.add('desk-preparing');
-    deskWelcome.classList.remove('hidden');
-    deskScreen.classList.remove('hidden');
-    restoreDeskScroll();
-    startDeskMedia();
-  }
-
   if (!introReducedMotion.matches) {
-    const warp = Math.min(2, progress / .4);
-    const stage = Math.min(1, Math.floor(warp));
-    const opening = Math.max(0, (progress - .65) / .35);
+    const spacingProgress = Math.min(progress, introLetterSpacing.at(-1)[0]);
+    const endIndex = introLetterSpacing.findIndex(([position]) => position >= spacingProgress);
+    const start = introLetterSpacing[Math.max(0, endIndex - 1)];
+    const end = introLetterSpacing[endIndex];
+    const blend = endIndex ? (spacingProgress - start[0]) / (end[0] - start[0]) : 0;
+    const opening = Math.max(0, (progress - .52) / .48);
     introScreen.style.setProperty('--intro-rise', (-20 * progress) + 'svh');
-    introScreen.style.setProperty('--intro-opening', (opening * 75) + 'svh');
-    // Bring the surname onto the lower panel before the gap opens.
-    const lowerPanelAlignment = Math.min(1, progress / .25);
-    lastName.style.setProperty('--surname-offset',
-      `calc(${20 * progress * lowerPanelAlignment}svh + ${.65 * lowerPanelAlignment}em)`);
-    introScreen.style.setProperty('--intro-prompt-opacity', Math.max(0, 1 - opening * 2));
+    introScreen.style.setProperty('--intro-opening', (opening * 75) + 'dvh');
+    const edgeReveal = Math.min(1, opening * 12);
+    introScreen.style.setProperty('--intro-tear-tilt', (Math.sin(Math.PI * opening) * 1.8) + 'deg');
+    introScreen.style.setProperty('--intro-edge-opacity', edgeReveal * .55);
+    introScreen.style.setProperty('--intro-shadow-opacity', edgeReveal * .18);
+    // Position the surname above the lower sheet before the tear widens.
+    const lowerPanelAlignment = Math.min(1, progress / .35);
+    introScreen.style.setProperty('--surname-offset', (.65 * lowerPanelAlignment) + 'em');
     [firstName, lastName].forEach((line, index) => {
-      const start = introWarps[index][stage];
-      const end = introWarps[index][stage + 1];
-      const [x, y, skewX, skewY, rotation] = start.map((value, i) =>
-        value + (end[i] - value) * (warp - stage)
-      );
-      line.style.transform = `scale(${x}, ${y}) skew(${skewX}deg, ${skewY}deg) rotate(${rotation}deg)`;
+      const column = index + 1;
+      line.style.letterSpacing = (start[column] + (end[column] - start[column]) * blend) + 'em';
     });
   }
 
   if (progress < 1) return;
   introScreen.removeEventListener('scroll', updateIntro);
   introScreen.classList.add('hidden');
+  clearDeskStackHover();
   deskScreen.classList.remove('desk-preparing');
   deskScreen.inert = false;
   mountDeskPettyVideo();
@@ -88,6 +84,13 @@ function renderIntro(progress) {
 }
 
 function startIntro() {
+  deskScreen.inert = true;
+  deskScreen.classList.add('desk-preparing');
+  deskWelcome.classList.remove('hidden');
+  deskScreen.classList.remove('hidden');
+  restoreDeskScroll();
+  startDeskMedia();
+
   // Start midway through the native scroller so scrolling up or swiping up can start the intro.
   introScreen.style.setProperty('--intro-scroll-range', (introDistance * 2) + 'px');
   introScreen.scrollTop = introDistance;
@@ -110,6 +113,42 @@ let zoomGesture = null;
 let deskSize;
 const zoomOut = document.querySelector('#deskZoomOut');
 const zoomIn = document.querySelector('#deskZoomIn');
+const desktopDesk = window.matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
+
+let hoveredDeskStack = null;
+let deskMousePosition;
+
+function clearDeskStackHover() {
+  hoveredDeskStack?.classList.remove('stack-hovered');
+  hoveredDeskStack = null;
+}
+
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+
+  const previous = deskMousePosition;
+  const current = { x: event.clientX, y: event.clientY };
+  deskMousePosition = current;
+  if (!previous || (previous.x === current.x && previous.y === current.y)) return;
+  if (deskScreen.inert || deskScreen.classList.contains('hidden') || openingStack || contactComposer.open) return;
+
+  const stack = event.target.closest('.art-stack');
+  if (stack === hoveredDeskStack) return;
+  clearDeskStackHover();
+  if (!stack || !deskViewport.contains(stack)) return;
+
+  // Compare both pointer positions against the current layout. A pile that
+  // moved under the pointer should stay at rest until the pointer crosses into it.
+  const previousStack = document.elementFromPoint(previous.x, previous.y)?.closest('.art-stack');
+  if (previousStack === stack) return;
+
+  hoveredDeskStack = stack;
+  stack.classList.add('stack-hovered');
+}, { passive: true });
+
+deskViewport.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') clearDeskStackHover();
+}, { passive: true });
 
 function measureDesk() {
   const { clientWidth: width, clientHeight: height } = deskViewport;
@@ -121,7 +160,9 @@ function measureDesk() {
 }
 
 function centerDesk() {
-  deskViewport.scrollLeft = Math.max(0, (deskSize.tableWidth * deskZoom - deskSize.width) / 2);
+  const horizontalRoom = Math.max(0, deskSize.tableWidth * deskZoom - deskSize.width);
+  const desktopOffset = desktopDesk.matches && deskZoom >= 1 ? Math.min(64, deskSize.width * .04) : 0;
+  deskViewport.scrollLeft = Math.min(horizontalRoom, horizontalRoom / 2 + desktopOffset);
   deskViewport.scrollTop = Math.max(0, (deskSize.tableHeight * deskZoom - deskSize.height) / 2);
   lastDeskScrollX = deskViewport.scrollLeft;
 }
@@ -156,6 +197,7 @@ function zoomPoint(clientX, clientY) {
 
 function applyDeskZoom(next, point) {
   if (next === deskZoom) return;
+  clearDeskStackHover();
   const { width, height, tableWidth, tableHeight } = deskSize;
   const position = (scroll, anchor, viewport, table) => {
     const previousInset = Math.max(0, (viewport - table * deskZoom) / 2);
@@ -206,6 +248,7 @@ function requestDeskZoom(next, point, reset = false) {
 
 window.addEventListener('resize', () => {
   if (!deskSize || deskScreen.classList.contains('hidden')) return;
+  clearDeskStackHover();
   stopDeskZoom();
   const wasFitted = deskZoom < 1 && deskZoom <= deskSize.minimum + .001;
   measureDesk();
@@ -273,6 +316,7 @@ deskViewport.addEventListener('dragstart', event => event.preventDefault());
 
 // Native scrolling moves the tabletop. The braid reacts once per frame.
 deskViewport.addEventListener('scroll', () => {
+  clearDeskStackHover();
   if (braidFrame) return;
   braidFrame = requestAnimationFrame(() => {
     const movement = lastDeskScrollX - deskViewport.scrollLeft;
@@ -589,6 +633,7 @@ document.querySelectorAll('[data-desk-art]').forEach(image => {
 });
 
 function hideAllMainPages() {
+  clearDeskStackHover();
   if (!deskScreen.classList.contains('hidden')) {
     stopDeskZoom();
     deskScrollPosition = { left: deskViewport.scrollLeft, top: deskViewport.scrollTop };
@@ -1296,6 +1341,12 @@ function openGallery(sectionKey, selectedItem) {
   const caption = item.captionBeside ? document.createElement('div') : card;
   if(item.title){const title=document.createElement('h2');if(item.siteUrl){const link=document.createElement('a');link.href=item.siteUrl;link.target='_blank';link.rel='noopener noreferrer';link.className='website-title-link';link.textContent=item.title;title.append(link);}else title.textContent=item.title;caption.append(title);}
   const desc=document.createElement('p');desc.textContent=item.description;caption.append(desc);
+  if (item.playbackHint) {
+   const hint = document.createElement('p');
+   hint.className = 'playback-hint';
+   hint.textContent = item.playbackHint;
+   caption.append(hint);
+  }
   if (item.captionBeside) card.append(caption);
   grid.append(card);
  });
