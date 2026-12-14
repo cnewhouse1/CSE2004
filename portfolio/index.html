@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Charlotte Newhouse's creative portfolio: graphic design, branding, illustration, web design, and fine art.">
+  <title>Charlotte Newhouse — Portfolio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/portfolio-icon.png">
+  <meta property="og:url" content="https://cnewhouse1.github.io/CSE2004/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Charlotte Newhouse — Portfolio">
+  <meta property="og:description" content="Explore Charlotte Newhouse’s graphic design, branding, illustration, web design, and fine art.">
+  <meta property="og:image" content="https://cnewhouse1.github.io/CSE2004/portfolio/images/portfolio-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Blue portrait with white C and N initials on an orange background">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://cnewhouse1.github.io/CSE2004/portfolio/images/portfolio-preview.png">
+  <link rel="stylesheet" href="https://use.typekit.net/mpd6fuh.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="media-assets.js" defer></script>
+  <script src="sticker-peel.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- INTRO -->
+    <section class="intro-screen" id="introScreen" tabindex="0" aria-label="Portfolio introduction">
+      <div class="intro-cover">
+        <p class="intro-kicker">MY CREATIVE PORTFOLIO</p>
+        <div class="intro-name">
+          <span class="name-line" id="firstName">Charlotte</span>
+          <span class="name-line" id="lastName">Newhouse</span>
+          <span class="enter-prompt">SCROLL TO ENTER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESK: scroll to explore the oversized workspace -->
+    <section class="desk-screen hidden" id="deskScreen" aria-label="Portfolio desk">
+      <h1 class="desk-name" tabindex="-1">Charlotte Newhouse</h1>
+      <div class="desk-hint"><span class="desk-desktop-instructions">SCROLL TO EXPLORE · PINCH OR CTRL/⌘ + SCROLL TO ZOOM</span><span class="desk-mobile-instructions">SCROLL TO EXPLORE · PINCH TO ZOOM</span></div>
+      <div class="desk-welcome hidden" role="status"><span class="desk-desktop-instructions">Scroll to explore the desk<span class="desk-welcome-zoom">Pinch or Ctrl/⌘ + scroll to zoom</span></span><span class="desk-mobile-instructions">Scroll to explore<br>Pinch to zoom</span></div>
+      <div class="desk-viewport" id="deskViewport" tabindex="0" role="region" aria-label="Scrollable portfolio desk">
+        <div class="desk-plane">
+          <div class="desk-world" id="deskWorld">
+            <button class="desk-card art-stack card-graphic" data-section="graphic" type="button">
+              <span class="card-image" aria-hidden="true"></span>
+              <span class="card-label">GRAPHIC DESIGN <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card art-stack card-branding" data-section="branding" type="button">
+              <span class="card-image" aria-hidden="true"></span>
+              <span class="card-label">BRANDING <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card art-stack card-illustration" data-section="illustration" type="button">
+              <span class="card-image" aria-hidden="true"></span>
+              <span class="card-label">ILLUSTRATION <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card art-stack card-web" data-section="web" type="button">
+              <span class="card-image" aria-hidden="true"></span>
+              <span class="card-label">WEB DESIGN <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card art-stack card-fine" data-section="fine" type="button">
+              <span class="card-image" aria-hidden="true"></span>
+              <span class="card-label">FINE ARTS <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card text-card card-about" data-section="about" type="button">
+              <span class="about-braid" aria-hidden="true"><img data-desk-art="images/about-braid.webp" alt="" draggable="false"></span>
+              <span class="about-portrait" aria-hidden="true"><img data-desk-art="images/about-char.webp" alt="" draggable="false"></span>
+              <span class="scribble">a little<br>about me</span><span class="card-label">ABOUT ME <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <button class="desk-card text-card card-api" data-section="discover" type="button">
+              <span class="scribble">Explore<br>my work</span><span class="card-label">SEARCH FOR A SPECIFIC PIECE <b class="arrow-icon" aria-hidden="true">↗</b></span>
+            </button>
+
+            <a class="desk-card text-card card-instagram" href="https://www.instagram.com/artwchar/" target="_blank" rel="noopener noreferrer">
+              <span class="scribble">Follow Art W/ Char</span><span class="card-label">INSTAGRAM <span class="arrow-icon" aria-hidden="true">↗</span></span>
+              <span class="instagram-mark" aria-hidden="true"><span class="instagram-ring"></span></span>
+            </a>
+
+            <a class="desk-card text-card card-linkedin" href="https://www.linkedin.com/in/charlotte-newhouse-097b41349/" target="_blank" rel="noopener noreferrer">
+              <span class="scribble">Check out my LinkedIn</span><span class="card-label">LINKEDIN <span class="arrow-icon" aria-hidden="true">↗</span></span>
+            </a>
+
+            <button class="desk-card text-card card-email" id="contactLetter" type="button" aria-haspopup="dialog">
+              <span class="envelope-flap" aria-hidden="true"></span>
+              <span class="scribble">How to<br>contact<br>me</span><span class="card-label">EMAIL <span class="arrow-icon" aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="desk-zoom" role="group" aria-label="Desk zoom">
+        <button id="deskZoomOut" type="button" aria-label="Zoom out">−</button>
+        <button id="deskZoomReset" type="button" aria-label="Reset desk view">Reset</button>
+        <button id="deskZoomIn" type="button" aria-label="Zoom in">+</button>
+      </div>
+      <div class="desk-footer">CHARLOTTE NEWHOUSE © 2026</div>
+    </section>
+
+    <!-- CATEGORY GALLERY -->
+    <section class="gallery-screen hidden" id="galleryScreen" aria-label="Project gallery">
+      <header class="gallery-header">
+        <button class="back-button" id="backButton" type="button"><span class="arrow-icon" aria-hidden="true">←</span> BACK TO MY DESK</button>
+        <span class="gallery-brand">CHARLOTTE NEWHOUSE</span>
+      </header>
+      <div class="gallery-heading">
+        <p class="eyebrow" id="galleryEyebrow">SELECTED WORK</p>
+        <h1 id="galleryTitle">Graphic Design</h1>
+        <p id="galleryDescription">A collection of layouts, compositions, and visual experiments.</p>
+      </div>
+      <button class="fine-view-toggle hidden" id="fineViewToggle" type="button" aria-controls="projectGrid exhibition">View as gallery</button>
+      <p class="book-note hidden" id="bookNote">Click or tap any cover or spread to open the book there.</p>
+      <div class="project-grid" id="projectGrid"></div>
+      <section class="exhibition hidden" id="exhibition" aria-label="Exhibition wall">
+        <p class="exhibition-instructions" id="exhibitionInstructions">Drag sideways to explore. Select an artwork to see it up close.</p>
+        <div class="art-wall" id="artWall" tabindex="0" role="region" aria-label="Artwork" aria-describedby="exhibitionInstructions">
+          <div class="art-wall-track" id="artWallTrack"></div>
+        </div>
+        <details class="exhibition-book" id="exhibitionBook">
+          <summary>A Measure of Perfection · View all spreads</summary>
+          <div id="exhibitionSpreads"></div>
+        </details>
+      </section>
+      <footer class="gallery-footer">
+        <a href="https://www.linkedin.com/in/charlotte-newhouse-097b41349/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow-icon" aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/artwchar/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow-icon" aria-hidden="true">↗</span></a>
+      </footer>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="simple-page hidden" id="aboutPage">
+      <header class="gallery-header"><button class="back-button" data-back type="button"><span class="arrow-icon" aria-hidden="true">←</span> BACK TO MY DESK</button></header>
+      <div class="about-layout">
+        <div class="about-art about-sticker" id="aboutSticker">
+          <img class="about-sticker-paper" data-about-art="images/about-me-note.webp" width="722" height="882" alt="">
+          <div class="about-sticker-note" id="aboutStickerNote" aria-hidden="true">
+            <h2>More about me!</h2>
+            <ul role="list">
+              <li><span style="--note-center:53%;--note-y:26.5%">My favorite color is orange</span></li>
+              <li>
+                <span style="--note-center:53%;--note-y:33%">I’m born and raised in</span>
+                <span style="--note-center:53%;--note-y:38.5%">Manhattan, NYC (UES!)</span>
+              </li>
+              <li>
+                <span style="--note-center:53%;--note-y:45%">I’m the #1 fan of Trader Joe’s</span>
+                <span style="--note-center:52%;--note-y:50.5%">Butternut Squash Mac &amp; Cheese</span>
+              </li>
+              <li>
+                <span style="--note-center:50.5%;--note-y:57%">I’ve wanted to be an artist</span>
+                <span style="--note-center:51%;--note-y:62%">since I was four years old</span>
+              </li>
+              <li>
+                <span style="--note-center:56%;--note-y:68.5%">The best song ever,</span>
+                <span style="--note-center:63%;--note-y:73.5%">in my opinion, is</span>
+                <span style="--note-center:64.5%;--note-y:78.2%"><em>Jealous</em> by</span>
+                <span style="--note-center:65.5%;--note-y:83.4%">Nick Jonas</span>
+              </li>
+            </ul>
+          </div>
+          <canvas class="about-sticker-curl" id="aboutStickerCurl" aria-hidden="true"></canvas>
+          <button class="about-sticker-front" id="aboutStickerButton" type="button" aria-label="More about me" aria-expanded="false" aria-controls="aboutStickerNote">
+            <img data-about-art="images/about-me-sticker.webp" width="722" height="882" alt="Portrait of Charlotte Newhouse" draggable="false">
+          </button>
+          <p class="about-sticker-hint" id="aboutStickerHint"><span>Hover</span> <span>to</span> <span>peel</span></p>
+        </div>
+        <div class="about-copy">
+          <h1>A little about me</h1>
+          <p>Hi guys! It's Charlotte. I am a communication design major with a concentration in UI/UX at Sam Fox School of Design and Visual Arts at Washington University in St. Louis (that's quite a mouthful, whew). My design interests include creating layouts and compositions (collage is my favorite medium), typography, and web development– yes, I code! I’d describe my style as bold and colorful, however my work truly ranges; especially as a student, it's essential to be experimental. I love creating pieces that are <em>fun</em> to look at.</p>
+          <p>You can find me less-formally on my instagram account @artwchar (Art w/ Char) which is linked below. For any inquiries, feel free to contact me through my website or through direct message on Instagram!</p>
+          <div class="about-links"><a href="https://www.instagram.com/artwchar/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span class="arrow-icon" aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/charlotte-newhouse-097b41349/" target="_blank" rel="noopener noreferrer">LINKEDIN <span class="arrow-icon" aria-hidden="true">↗</span></a><a href="mailto:charnewhouse@gmail.com">EMAIL ME <span class="arrow-icon" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO DISCOVERY -->
+    <section class="simple-page hidden" id="discoverPage">
+      <header class="gallery-header"><button class="back-button" data-back type="button"><span class="arrow-icon" aria-hidden="true">←</span> BACK TO MY DESK</button><span class="gallery-brand">CHARLOTTE NEWHOUSE</span></header>
+      <div class="discover-wrap">
+        <div class="discover-hero">
+          <h1><span>Explore</span> <span>my</span> <span>work</span></h1>
+          <form class="discover-form" id="discoverForm">
+            <label for="discoverQuery">Describe what you’re looking for, and we’ll suggest a piece that you’ll love.</label>
+            <textarea id="discoverQuery" enterkeyhint="search" rows="3" maxlength="300" required placeholder="for example, ‘collage’ or ‘editorial’"></textarea>
+            <p class="discover-status" id="discoverStatus" role="status"></p>
+            <button id="discoverSubmit" type="submit">Find a<br>piece!</button>
+          </form>
+        </div>
+        <article class="discover-result hidden" id="discoverResult" aria-labelledby="discoverTitle">
+          <img id="discoverImage" alt="">
+          <div>
+            <p class="discover-recommendation">Recommended piece</p>
+            <p class="discover-category" id="discoverCategory"></p>
+            <h2 id="discoverTitle" tabindex="-1"></h2>
+            <p id="discoverDescription"></p>
+            <button class="discover-open" id="discoverOpen" type="button">View piece <span class="arrow-icon" aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <dialog class="contact-composer" id="contactComposer" aria-labelledby="contactTitle">
+      <header class="contact-toolbar">
+        <h2 id="contactTitle">New message</h2>
+        <form method="dialog"><button class="contact-close" type="submit" aria-label="Close message">×</button></form>
+      </header>
+      <form class="contact-form" id="contactForm" autocomplete="off">
+        <label for="contactRecipient">To</label>
+        <input id="contactRecipient" type="email" value="charnewhouse@gmail.com" readonly>
+        <label for="contactSubject">Subject</label>
+        <input id="contactSubject" type="text" autofocus>
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" rows="4"></textarea>
+        <button class="contact-send" type="submit">Send <span class="arrow-icon" aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="flip-viewer" id="flipViewer" aria-labelledby="flipTitle">
+      <div class="flip-toolbar">
+        <h2 id="flipTitle"></h2>
+        <button id="flipZoom" type="button" aria-pressed="false">Zoom</button>
+        <form method="dialog"><button type="submit" autofocus>Close book ×</button></form>
+      </div>
+      <div class="flip-scroll">
+        <div class="flip-stage" id="flipStage">
+          <div class="flip-paper" id="flipPaper"><img id="flipPage" alt="" draggable="false"></div>
+          <div class="flip-paper turning-sheet" id="turningSheet" aria-hidden="true"><img id="turningPage" alt="" draggable="false"></div>
+          <div class="paired-turn" id="pairedTurn" aria-hidden="true">
+            <div class="paired-half paired-left" id="pairedLeft"><img alt=""></div>
+            <div class="paired-half paired-right" id="pairedRight"><img alt=""></div>
+            <div class="paired-leaf" id="pairedLeaf">
+              <div class="paired-half paired-face paired-front" id="pairedFront"><img alt=""></div>
+              <div class="paired-half paired-face paired-back" id="pairedBack"><img alt=""></div>
+            </div>
+          </div>
+          <div class="flip-spine" aria-hidden="true"></div>
+          <button class="flip-corner corner-previous" type="button" data-turn="-1" aria-label="Previous page"><span class="arrow-icon" aria-hidden="true">‹</span></button>
+          <button class="flip-corner corner-next" type="button" data-turn="1" aria-label="Next page"><span class="arrow-icon" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <p class="flip-count" id="flipCount" aria-live="polite"></p>
+    </dialog>
+    <dialog class="exhibition-video" id="exhibitionVideo" aria-label="A Measure of Perfection video">
+      <form method="dialog"><button type="submit" autofocus>Close video ×</button></form>
+    </dialog>
+
+    <dialog class="page-viewer" id="pageViewer" aria-label="Enlarged book page">
+      <form method="dialog"><button type="submit" autofocus><span class="arrow-icon" aria-hidden="true">←</span> Back to gallery</button></form>
+      <button class="viewer-arrow" id="previousPage" type="button" aria-label="Previous page"><span class="arrow-icon" aria-hidden="true">←</span></button>
+      <img id="enlargedPage" alt="">
+      <button class="viewer-arrow" id="nextPage" type="button" aria-label="Next page"><span class="arrow-icon" aria-hidden="true">→</span></button>
+    </dialog>
+  </main>
+</body>
+</html>
