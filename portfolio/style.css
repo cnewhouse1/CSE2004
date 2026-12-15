@@ -867,7 +867,7 @@
 .book-page { cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .book-expanded .book-page { animation: reveal-book-page .38s both; }
+  .book-expanded:not(.book-instant-spreads) .book-page { animation: reveal-book-page .38s both; }
 }
 
 @keyframes reveal-book-page {

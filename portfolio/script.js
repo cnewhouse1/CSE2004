@@ -1064,7 +1064,8 @@ function makeBook(item, alwaysExpanded = false) {
   const covers = item.covers || [item.image];
   const title = item.title || item.searchTitle || item.description;
   let timer;
-  if (alwaysExpanded) book.classList.add('book-expanded');
+  if (alwaysExpanded || item.instantSpreads) book.classList.add('book-expanded');
+  if (item.instantSpreads) book.classList.add('book-instant-spreads');
   const coverButtons = [];
   let revealAnimation;
   let coverAnimations = [];
@@ -1151,7 +1152,7 @@ function makeBook(item, alwaysExpanded = false) {
 
   if (covers.length > 1) book.classList.add('book-duo');
 
-  if (alwaysExpanded) return book;
+  if (alwaysExpanded || item.instantSpreads) return book;
 
   bookPreviews.set(book, {
     start() {
@@ -1263,9 +1264,15 @@ function buildExhibition(items) {
 
     if (item.layout === 'book') {
       exhibitionSpreads.append(makeBook(item, true));
-      mount.addEventListener('click', () => openFlipBook(title,
-        bookEntries(item.pics, item.image, title, item.pageLayout === 'cover-ends'),
-        () => { exhibitionBook.open = true; }));
+      mount.addEventListener('click', () => {
+        if (item.instantSpreads) {
+          exhibitionBook.open = true;
+          exhibitionBook.scrollIntoView({ block: 'start', behavior: 'instant' });
+          return;
+        }
+        openFlipBook(title, bookEntries(item.pics, item.image, title, item.pageLayout === 'cover-ends'),
+          () => { exhibitionBook.open = true; });
+      });
       if (item.toggleVideo) {
         const videoLink = document.createElement('button');
         videoLink.type = 'button';

@@ -318,6 +318,7 @@ const projects = {
         "pageLayout": "cover-ends",
         "image": "images/Perfection1.webp",
         "searchTitle": "A Measure of Perfection",
+        "instantSpreads": true,
         "searchTags": "collage pop-up book interactive paper handmade sculpture hardcover editorial pop up purple",
         "pics": [
           "images/Perfection1.webp",
